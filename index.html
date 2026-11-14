@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css?v=15">
+  <link rel="stylesheet" href="css/torneo.css?v=8">
 </head>
 <body>
   <div class="preloader" id="preloader">
@@ -58,6 +59,7 @@
         <li><a href="#patrocinio">Patrocinio</a></li>
         <li><a href="#noticias">Noticias</a></li>
         <li><a href="#contacto">Contacto</a></li>
+        <li><a class="navbar__live" href="torneo.html"><span class="navbar__live-dot" aria-hidden="true"></span>Modo Torneo</a></li>
       </ul>
       <a class="btn btn--green navbar__cta" href="https://ipin.itftennis.com/" target="_blank" rel="noopener">
         <span class="btn__racket" aria-hidden="true">
@@ -189,6 +191,59 @@
         </div>
       </div>
     </div>
+
+    <section class="section section--white home-torneo" id="modo-torneo">
+      <div class="container">
+        <div class="section__head section__head--between reveal">
+          <div>
+            <span class="tag tag--navy">Modo torneo</span>
+            <h2 class="section__title section__title--dark">El torneo, <em>en tiempo real</em></h2>
+            <p class="section__sub">Consulta los próximos partidos, los últimos resultados y todas las llaves del MT1000 Santiago 2026.</p>
+          </div>
+          <a class="btn btn--navy home-torneo__cta" href="torneo.html">
+            Ver modo torneo
+            <span class="btn__arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="home-torneo__grid" id="homeTournament">
+          <div class="home-torneo__panel" aria-hidden="true">
+            <div class="home-torneo__panel-head"><span class="skeleton home-torneo__skeleton-title"></span></div>
+            <div class="home-torneo__skeleton-row">
+              <span class="skeleton home-torneo__skeleton-time"></span>
+              <span class="home-torneo__skeleton-body">
+                <span class="skeleton home-torneo__skeleton-line"></span>
+                <span class="skeleton home-torneo__skeleton-line home-torneo__skeleton-line--short"></span>
+              </span>
+            </div>
+            <div class="home-torneo__skeleton-row">
+              <span class="skeleton home-torneo__skeleton-time"></span>
+              <span class="home-torneo__skeleton-body">
+                <span class="skeleton home-torneo__skeleton-line"></span>
+                <span class="skeleton home-torneo__skeleton-line home-torneo__skeleton-line--short"></span>
+              </span>
+            </div>
+          </div>
+          <div class="home-torneo__panel" aria-hidden="true">
+            <div class="home-torneo__panel-head"><span class="skeleton home-torneo__skeleton-title"></span></div>
+            <div class="home-torneo__skeleton-row">
+              <span class="skeleton home-torneo__skeleton-time"></span>
+              <span class="home-torneo__skeleton-body">
+                <span class="skeleton home-torneo__skeleton-line"></span>
+                <span class="skeleton home-torneo__skeleton-line home-torneo__skeleton-line--short"></span>
+              </span>
+            </div>
+            <div class="home-torneo__skeleton-row">
+              <span class="skeleton home-torneo__skeleton-time"></span>
+              <span class="home-torneo__skeleton-body">
+                <span class="skeleton home-torneo__skeleton-line"></span>
+                <span class="skeleton home-torneo__skeleton-line home-torneo__skeleton-line--short"></span>
+              </span>
+            </div>
+          </div>
+        </div>
+        <p class="home-torneo__note" id="homeTorneoNote">Datos oficiales del torneo · Actualización automática</p>
+      </div>
+    </section>
 
     <section class="section section--navy filosofia" id="filosofia">
       <div class="container">
@@ -1042,6 +1097,7 @@
             <li><a href="#circuito">El circuito ITF</a></li>
             <li><a href="#categorias">Categorías</a></li>
             <li><a href="#jugadores">Jugadores</a></li>
+            <li><a href="torneo.html">Modo Torneo</a></li>
           </ul>
         </nav>
         <nav class="footer__col" aria-label="Participar">
@@ -1080,7 +1136,11 @@
 
   <button class="to-top" id="toTop" aria-label="Volver arriba">↑</button>
 
-  <script src="js/main.js?v=7"></script>
+  <script src="js/main.js?v=8"></script>
+  <script src="js/env.js"></script>
+  <script src="js/api.js?v=4"></script>
+  <script src="js/torneo-utils.js?v=7"></script>
+  <script src="js/torneo-home.js?v=5"></script>
 </body>
 </html>
 

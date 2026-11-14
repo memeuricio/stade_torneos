@@ -1,0 +1,12 @@
+{
+  "name": "torneos-stadefrancais-club",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sitio público MT1000 Santiago 2026 con modo torneo (resultados, programación y llaves).",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "env": "node scripts/generate-env.mjs",
+    "build": "node scripts/build.mjs"
+  }
+}

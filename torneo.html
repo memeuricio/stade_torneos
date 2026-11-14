@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modo Torneo – Resultados, programación y llaves | MT1000 Santiago 2026</title>
+  <meta name="description" content="Sigue el MT1000 Santiago 2026 en tiempo real: resultados, partidos en vivo, programación por cancha y llaves de todas las categorías.">
+  <meta property="og:title" content="Modo Torneo – MT1000 Santiago 2026">
+  <meta property="og:description" content="Marcadores en vivo, resultados, programación y llaves del MT1000 Santiago 2026 en Stade Français.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/hero-bg.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/img/ball.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=15">
+  <link rel="stylesheet" href="css/torneo.css?v=8">
+  <noscript><style>.preloader { display: none !important; }</style></noscript>
+</head>
+<body class="page--torneo">
+  <div class="preloader" id="preloader">
+    <div class="preloader__inner">
+      <span class="preloader__powered">Powered By</span>
+      <img class="preloader__logo" src="assets/img/logo_1929.png" alt="Stade Français 1929">
+    </div>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress">
+    <img class="scroll-progress__ball ball-anim--spin" src="assets/img/ball.svg" alt="">
+  </div>
+
+  <div class="site-header">
+    <div class="topbar">
+      <div class="topbar__inner">
+        <div class="topbar__countdown" id="topbarCountdown">
+          <span class="topbar__label">Saque inicial en</span>
+          <span class="topbar__timer" data-countdown-value>--d : --h : --m : --s</span>
+        </div>
+        <div class="topbar__links">
+          <a href="mailto:stademasters1000@stadefrancais.cl">stademasters1000@stadefrancais.cl</a>
+          <a href="tel:+56976535642">+56 9 7653 5642</a>
+        </div>
+      </div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+      <div class="navbar__inner">
+        <a class="navbar__logo" href="index.html">
+          <img class="navbar__ball" src="assets/img/ball.svg" alt="">
+          <span class="navbar__brand">MT1000 <em>Santiago</em></span>
+        </a>
+        <button class="navbar__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="navbar__menu" id="navMenu">
+          <li><a href="index.html#circuito">Torneo</a></li>
+          <li><a href="index.html#categorias">Categorías</a></li>
+          <li><a href="index.html#inscripcion">Inscripción</a></li>
+          <li><a href="index.html#convenios">Convenios</a></li>
+          <li><a href="index.html#patrocinio">Patrocinio</a></li>
+          <li><a href="index.html#noticias">Noticias</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+          <li><a class="navbar__live" href="torneo.html" aria-current="page"><span class="navbar__live-dot" aria-hidden="true"></span>Modo Torneo</a></li>
+        </ul>
+        <a class="btn btn--green navbar__cta" href="https://ipin.itftennis.com/" target="_blank" rel="noopener">
+          <span class="btn__racket" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="8" rx="6.5" ry="7.5"/><path d="M9.5 3.5v9M14.5 3.5v9M5.8 6.5h12.4M5.8 10h12.4M12 15.5V22"/></svg>
+          </span>
+          Inscríbete
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <section class="tournament-hero">
+      <div class="tournament-hero__pattern" aria-hidden="true"></div>
+      <div class="tournament-hero__glow" aria-hidden="true"></div>
+      <div class="container tournament-hero__inner">
+        <span class="tag">MT1000 Santiago 2026</span>
+        <h1 class="tournament-hero__title">Modo <em>Torneo</em></h1>
+        <p class="tournament-hero__lead">Marcadores en vivo, resultados oficiales, programación por cancha y llaves de todas las categorías. La información se actualiza automáticamente desde el sistema del torneo.</p>
+        <div class="tournament-hero__meta">
+          <span class="live-pill" id="globalLive">
+            <span class="live-pill__dot" aria-hidden="true"></span>
+            <span id="globalLiveText" aria-live="polite">Sigue el torneo en vivo</span>
+          </span>
+          <span class="tournament-hero__updated" id="globalUpdated">Actualización automática activa</span>
+          <button class="btn btn--green tournament-hero__refresh" id="globalRefresh" type="button">Actualizar ahora</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="tournament-tabs-wrap">
+      <div class="container">
+        <div class="tournament-tabs" role="tablist" aria-label="Secciones del modo torneo">
+          <button class="tournament-tabs__tab" id="tab-vivo" role="tab" aria-selected="true" aria-controls="panel-vivo" tabindex="0" data-tab="vivo">
+            <span class="tournament-tabs__live-dot" aria-hidden="true"></span>
+            En vivo
+            <span class="tournament-tabs__count" data-count-for="vivo">–</span>
+          </button>
+          <button class="tournament-tabs__tab" id="tab-resultados" role="tab" aria-selected="false" aria-controls="panel-resultados" tabindex="-1" data-tab="resultados">
+            Resultados
+            <span class="tournament-tabs__count" data-count-for="resultados">–</span>
+          </button>
+          <button class="tournament-tabs__tab" id="tab-programacion" role="tab" aria-selected="false" aria-controls="panel-programacion" tabindex="-1" data-tab="programacion">
+            Programación
+            <span class="tournament-tabs__count" data-count-for="programacion">–</span>
+          </button>
+          <button class="tournament-tabs__tab" id="tab-llaves" role="tab" aria-selected="false" aria-controls="panel-llaves" tabindex="-1" data-tab="llaves">
+            Llaves
+            <span class="tournament-tabs__count" data-count-for="llaves">–</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <section class="tournament-main">
+      <div class="container">
+        <section class="tournament-panel" id="panel-vivo" role="tabpanel" aria-labelledby="tab-vivo">
+          <div class="tournament-panel__head">
+            <div>
+              <h2 class="tournament-panel__title">Partidos en vivo</h2>
+              <p class="tournament-panel__sub">Marcadores y puntos del game actual. Se actualiza cada 25 segundos mientras haya partidos en cancha.</p>
+            </div>
+            <span class="tournament-panel__stamp" id="vivoUpdated"></span>
+          </div>
+          <div id="vivoContent" class="tournament-content" aria-live="polite" aria-busy="true"></div>
+        </section>
+
+        <section class="tournament-panel" id="panel-resultados" role="tabpanel" aria-labelledby="tab-resultados" hidden>
+          <div class="tournament-panel__head">
+            <div>
+              <h2 class="tournament-panel__title">Resultados</h2>
+              <p class="tournament-panel__sub">Partidos finalizados y confirmados por la organización. Filtra por día, categoría, tipo de juego o jugador.</p>
+            </div>
+            <span class="tournament-panel__stamp" id="resultadosUpdated"></span>
+          </div>
+
+          <div class="comp-resultados-filtros" id="resultadosFiltros" hidden>
+            <div class="comp-resultados-busqueda">
+              <svg class="comp-resultados-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>
+              <input id="resSearch" type="search" placeholder="Buscar jugador, categoría o cancha…" autocomplete="off" aria-label="Buscar partido">
+              <button type="button" class="comp-resultados-limpiar-busqueda" id="resSearchClear" aria-label="Limpiar búsqueda" hidden>×</button>
+            </div>
+
+            <div class="comp-resultados-filtro">
+              <span class="comp-resultados-label" id="resDiaLabel">Día</span>
+              <div class="comp-dias" id="resDias" role="tablist" aria-labelledby="resDiaLabel"></div>
+            </div>
+
+            <div class="comp-resultados-selectores">
+              <label class="comp-filtro">
+                <span>Categoría</span>
+                <select class="comp-select" id="resCategoria"><option value="">Todas</option></select>
+              </label>
+              <label class="comp-filtro">
+                <span>Tipo</span>
+                <select class="comp-select" id="resTipo">
+                  <option value="todos">Todos</option>
+                  <option value="SINGLES">Singles</option>
+                  <option value="DOBLES">Dobles</option>
+                  <option value="MIXTO">Dobles Mixtos</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="comp-resultados-resumen">
+            <span id="resCount"></span>
+            <button type="button" class="comp-resultados-limpiar" id="resReset" hidden>Limpiar filtros</button>
+          </div>
+
+          <div id="resultadosContent" class="tournament-content" aria-live="polite" aria-busy="true"></div>
+        </section>
+
+        <section class="tournament-panel" id="panel-programacion" role="tabpanel" aria-labelledby="tab-programacion" hidden>
+          <div class="tournament-panel__head">
+            <div>
+              <h2 class="tournament-panel__title">Programación</h2>
+              <p class="tournament-panel__sub">Orden de juego por día y cancha. Selecciona una fecha y una cancha para ver los partidos programados.</p>
+            </div>
+            <span class="tournament-panel__stamp" id="programacionUpdated"></span>
+          </div>
+
+          <div class="comp-orden-filtros" id="programacionFiltros" hidden>
+            <div class="comp-orden-filtro-dia">
+              <span class="comp-orden-dias-label" id="proxDiaLabel">Día</span>
+              <div class="comp-dias" id="proxDias" role="tablist" aria-labelledby="proxDiaLabel"></div>
+            </div>
+            <div class="comp-orden-canchas-selector" id="proxCanchasSelector">
+              <span class="comp-orden-selector-label" id="proxCanchasLabel">Canchas</span>
+              <div class="comp-orden-canchas-chips" id="proxCanchas" role="tablist" aria-labelledby="proxCanchasLabel"></div>
+            </div>
+          </div>
+
+          <div id="programacionContent" class="tournament-content" aria-live="polite" aria-busy="true"></div>
+        </section>
+
+        <section class="tournament-panel" id="panel-llaves" role="tabpanel" aria-labelledby="tab-llaves" hidden>
+          <div class="tournament-panel__head">
+            <div>
+              <h2 class="tournament-panel__title">Llaves y cuadros</h2>
+              <p class="tournament-panel__sub">Cuadros de eliminación directa y tablas de posiciones de Round Robin, calculadas con los resultados oficiales del torneo.</p>
+            </div>
+            <span class="tournament-panel__stamp" id="llavesUpdated"></span>
+          </div>
+
+          <div class="comp-cuadros-filtros" id="llavesFiltros" hidden>
+            <label class="comp-filtro">
+              <span>Categoría</span>
+              <select class="comp-select" id="llavesCategoria"></select>
+            </label>
+
+            <div class="comp-filtro">
+              <span id="llavesTipoLabel">Tipo de juego</span>
+              <div class="comp-radio-group" id="llavesTipo" role="radiogroup" aria-labelledby="llavesTipoLabel">
+                <button type="button" class="comp-radio is-active" role="radio" aria-checked="true" data-value="SINGLES">Singles</button>
+                <button type="button" class="comp-radio" role="radio" aria-checked="false" data-value="DOBLES">Dobles</button>
+                <button type="button" class="comp-radio" role="radio" aria-checked="false" data-value="MIXTO">Dobles Mixtos</button>
+              </div>
+            </div>
+
+            <div class="comp-filtro">
+              <span id="llavesSexoLabel">Sexo</span>
+              <div class="comp-radio-group" id="llavesSexo" role="radiogroup" aria-labelledby="llavesSexoLabel">
+                <button type="button" class="comp-radio is-active" role="radio" aria-checked="true" data-value="HOMBRES">Masculino</button>
+                <button type="button" class="comp-radio" role="radio" aria-checked="false" data-value="MUJERES">Femenino</button>
+                <button type="button" class="comp-radio" role="radio" aria-checked="false" data-value="MIXTO">Mixto</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="comp-cuadros-head" id="llavesHead" hidden>
+            <div>
+              <h4 id="llavesTitulo"></h4>
+              <p class="comp-sub" id="llavesFase"></p>
+            </div>
+            <span class="comp-cuadros-total" id="llavesTotal"></span>
+          </div>
+
+          <div id="llavesContent" class="tournament-content" aria-live="polite" aria-busy="true"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="offline-banner" id="offlineBanner" role="status" hidden>
+    Sin conexión. Mostrando los últimos datos disponibles.
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="assets/img/logo-mt1000.png" alt="MT1000 Santiago">
+          <p>La máxima categoría del circuito ITF World Tennis Masters Tour en Chile. Stade Français — primera sede sudamericana en albergar un Grado 1000.</p>
+          <p class="footer__quote">En el corazón de Santiago, late el corazón del tenis.</p>
+        </div>
+        <nav class="footer__col" aria-label="Torneo">
+          <h4>Torneo</h4>
+          <ul>
+            <li><a href="index.html#filosofia">Filosofía</a></li>
+            <li><a href="index.html#circuito">El circuito ITF</a></li>
+            <li><a href="index.html#categorias">Categorías</a></li>
+            <li><a href="index.html#jugadores">Jugadores</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Participar">
+          <h4>Participar</h4>
+          <ul>
+            <li><a href="index.html#inscripcion">Inscripción y precios</a></li>
+            <li><a href="index.html#convenios">Convenios</a></li>
+            <li><a href="https://ipin.itftennis.com/" target="_blank" rel="noopener">Portal IPIN</a></li>
+            <li><a href="index.html#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Modo torneo">
+          <h4>Modo Torneo</h4>
+          <ul>
+            <li><a href="torneo.html#vivo">Partidos en vivo</a></li>
+            <li><a href="torneo.html#resultados">Resultados</a></li>
+            <li><a href="torneo.html#programacion">Programación</a></li>
+            <li><a href="torneo.html#llaves">Llaves y cuadros</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 MT1000 Santiago · ITF World Tennis Masters Tour · Stade Français · Todos los derechos reservados.</p>
+        <div class="footer__legal">
+          <a href="index.html#contacto">Términos y condiciones</a>
+          <a href="index.html#contacto">Política de privacidad</a>
+          <a href="https://www.itftennis.com/" target="_blank" rel="noopener">ITF Tennis</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/56976535642" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1a15 15 0 0 1-4.6-2.9 11 11 0 0 1-2.1-3c-.2-.5-.3-1-.3-1.4 0-.6.3-1.1.6-1.5l.6-.7c.2-.2.5-.2.7-.2h.5c.2 0 .4 0 .6.4l.8 1.8c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.2.4 0 .7.2.3.8 1.2 1.6 1.9 1.1.9 1.9 1.2 2.2 1.3.2.1.4.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.7.9c.3.2.5.3.6.4.1.2.1.6-.2 1z"/></svg>
+  </a>
+
+  <button class="to-top" id="toTop" aria-label="Volver arriba">↑</button>
+
+  <noscript>
+    <div class="noscript-message">Activa JavaScript para ver los resultados, la programación y las llaves del torneo.</div>
+  </noscript>
+
+  <script src="js/env.js"></script>
+  <script src="js/main.js?v=8"></script>
+  <script src="js/api.js?v=4"></script>
+  <script src="js/torneo-utils.js?v=7"></script>
+  <script src="js/torneo-page.js?v=10"></script>
+</body>
+</html>

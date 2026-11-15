@@ -56,6 +56,59 @@ En producción, la API debe servirse por HTTPS (igual que el sitio) para evitar
 contenido mixto. El dominio exacto del frontend —con o sin `www`, y con su
 puerto si aplica— debe estar en `CORS_ORIGIN` del backend.
 
+## Despliegue en Dokploy
+
+El sitio sigue siendo **100% estático en runtime**: no hay Node ni Express
+sirviendo la web. Lo que cambió es que el modo torneo necesita un paso de
+build para generar `dist/` y `js/env.js`.
+
+Por eso, en Dokploy **no uses el tipo “Static” solo**: ese tipo copia el
+contenido del repositorio sin ejecutar `npm run build`. Usa una de estas dos
+opciones:
+
+### Opción A — Nixpacks + Publish Directory (recomendada)
+
+En la aplicación de Dokploy:
+
+- **Build Type:** `Nixpacks`
+- **Build Command:** `npm run build`
+  - Si la interfaz no muestra el campo, define `NIXPACKS_BUILD_CMD=npm run build`.
+- **Publish Directory:** `dist`
+- **Dominio:** puerto `80`
+- **Variables de entorno de build:**
+  - `API_URL_PROD=https://tu-api-publica.cl`
+  - `API_URL_DEV` no es necesaria en producción.
+
+Dokploy ejecutará el build, tomará `dist/` y lo servirá con Nginx. El proceso
+Node solo existe durante el build; al ejecutar la app no queda ningún servidor
+Node.
+
+### Opción B — Dockerfile incluido
+
+El repositorio incluye `Dockerfile` y `nginx.conf`. En Dokploy:
+
+- **Build Type:** `Dockerfile`
+- **Dockerfile Path:** `Dockerfile`
+- **Docker Context Path:** `.`
+- **Build-time Argument:** `API_URL_PROD=https://tu-api-publica.cl`
+- **Dominio:** puerto `80`
+
+El Dockerfile compila con Node y luego copia solo `dist/` a una imagen Nginx.
+También puedes construir la imagen en CI y desplegarla desde un registry.
+
+### Importante
+
+- `API_URL_PROD` se incorpora al build. Si cambia, hay que **volver a
+  desplegar**, no basta con reiniciar el contenedor.
+- `js/env.js` se genera en cada build y el `nginx.conf` lo sirve con
+  `Cache-Control: no-store`.
+- El `.env` local no se sube al contenedor (`.dockerignore` lo excluye); en
+  Dokploy configura las variables en el panel de la aplicación.
+- Agrega el dominio real del frontend a `CORS_ORIGIN` en el backend y asegúrate
+  de que `API_URL_PROD` sea HTTPS.
+- La app tiene dos HTML (`index.html` y `torneo.html`); no es una SPA con rutas
+  del navegador, así que no necesita fallback de SPA.
+
 ## Endpoints utilizados
 
 Solo se consumen los endpoints públicos descritos en `api-publica-rest.md`:

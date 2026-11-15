@@ -33,10 +33,21 @@ async function readEnvFile(name) {
   }
 }
 
+function readProcessEnv() {
+  const values = {};
+  for (const name of ['API_URL_DEV', 'API_URL_PROD', 'DEV_PORT']) {
+    const value = process.env[name];
+    if (value !== undefined && value !== '') values[name] = value;
+  }
+  return values;
+}
+
 export async function readConfig() {
   const env = {
     ...(await readEnvFile('.env')),
     ...(await readEnvFile('.env.local')),
+    // En Dokploy/CI las variables se definen en el panel de la aplicación.
+    ...readProcessEnv(),
   };
 
   return {

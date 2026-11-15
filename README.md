@@ -66,7 +66,30 @@ Por eso, en Dokploy **no uses el tipo “Static” solo**: ese tipo copia el
 contenido del repositorio sin ejecutar `npm run build`. Usa una de estas dos
 opciones:
 
-### Opción A — Nixpacks + Publish Directory (recomendada)
+### Opción A — Railpack (recomendada si ya lo estás usando)
+
+Railpack no tiene el campo `Publish Directory` de Nixpacks. Como este proyecto
+no usa Vite/Astro/Next, hay que forzarle el modo SPA estático para que use
+Caddy y publique `dist/`:
+
+- **Build Type:** `Railpack`
+- **Railpack Version:** `0.29.0`
+- **Build Command:** `npm run build`
+  - También puedes definirlo con `RAILPACK_BUILD_CMD=npm run build`.
+- **Variables de build:**
+  - `RAILPACK_SPA_OUTPUT_DIR=dist`
+  - `API_URL_PROD=https://tu-api-publica-real.cl`
+- **Variables de runtime:**
+  - `PORT=80`
+- **No definas `RAILPACK_START_CMD`** y no agregues un script `start` en
+  `package.json`: Railpack desactiva Caddy/SPA si detecta un start command.
+- **Dominio:** puerto `80`.
+
+Con eso Railpack ejecuta el build, detecta `dist/` como salida estática y
+levanta Caddy en el puerto `80`. En los logs debería aparecer que está
+desplegando como sitio estático/SPA y no como servidor Node.
+
+### Opción B — Nixpacks + Publish Directory
 
 En la aplicación de Dokploy:
 
@@ -83,7 +106,7 @@ Dokploy ejecutará el build, tomará `dist/` y lo servirá con Nginx. El proceso
 Node solo existe durante el build; al ejecutar la app no queda ningún servidor
 Node.
 
-### Opción B — Dockerfile incluido
+### Opción C — Dockerfile incluido
 
 El repositorio incluye `Dockerfile` y `nginx.conf`. En Dokploy:
 

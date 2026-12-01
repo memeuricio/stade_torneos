@@ -63,7 +63,6 @@
     globalLive: document.getElementById('globalLive'),
     globalLiveText: document.getElementById('globalLiveText'),
     globalUpdated: document.getElementById('globalUpdated'),
-    globalRefresh: document.getElementById('globalRefresh'),
     offlineBanner: document.getElementById('offlineBanner'),
     resSearch: document.getElementById('resSearch'),
     resSearchClear: document.getElementById('resSearchClear'),
@@ -91,7 +90,7 @@
     var hash = (window.location.hash || '').replace(/^#/, '');
     if (hash === 'en-vivo') return 'vivo';
     if (hash === 'calendario') return 'programacion';
-    return TABS.indexOf(hash) !== -1 ? hash : 'vivo';
+    return TABS.indexOf(hash) !== -1 ? hash : 'resultados';
   }
 
   var tabsTopSyncTimer = null;
@@ -273,7 +272,7 @@
     if (!dom.globalLive || !dom.globalLiveText) return;
     if (count == null) {
       dom.globalLive.classList.remove('is-live', 'is-idle');
-      dom.globalLiveText.textContent = 'Sigue el torneo en vivo';
+      dom.globalLiveText.textContent = 'Edición 2026 finalizada';
       return;
     }
     dom.globalLive.classList.toggle('is-live', count > 0);
@@ -282,7 +281,7 @@
       dom.globalLiveText.textContent =
         count + ' ' + plural(count, 'partido en vivo', 'partidos en vivo') + ' ahora';
     } else {
-      dom.globalLiveText.textContent = 'Sin partidos en vivo ahora';
+      dom.globalLiveText.textContent = 'Edición 2026 finalizada';
     }
   }
 
@@ -616,10 +615,10 @@
         '</div>';
     } else {
       html += emptyState(
-        'No hay partidos en vivo ahora',
-        'Cuando comience un partido aparecerá aquí automáticamente. Mientras tanto, revisa la programación o los últimos resultados.',
+        'La edición 2026 ya finalizó',
+        'Gracias por acompañarnos. Consulta los resultados oficiales publicados por la ITF o revisa el archivo de esta edición.',
         '<button class="btn btn--navy" type="button" data-action="go-tab" data-tab="programacion">Ver programación</button>' +
-          '<button class="btn btn--outline" type="button" data-action="go-tab" data-tab="resultados">Ver resultados</button>',
+          '<a class="btn btn--outline" href="https://www.world.tennis/en/tournament/mt1000-santiago/chi/2026/s-mt1000-chi-2026-001/draws-and-results/" target="_blank" rel="noopener">Resultados oficiales ITF</a>',
         miniUpcoming(state.data.proximos || [])
       );
       maybeLoadProximosForEmpty();
@@ -926,8 +925,8 @@
 
     if (!proximos.length) {
       html += emptyState(
-        'No hay partidos programados',
-        'Los próximos encuentros con cancha asignada aparecerán aquí. Los partidos sin cancha se reflejan en las llaves.',
+        'La edición 2026 ya finalizó',
+        'No quedan partidos por disputar. Puedes consultar los resultados oficiales en la ITF o revisar las llaves de esta edición.',
         '<button class="btn btn--navy" type="button" data-action="go-tab" data-tab="llaves">Ver llaves</button>'
       );
     } else if (!days.length) {
@@ -1726,21 +1725,6 @@
     renderLlaves();
   }
 
-  function refreshActiveTab() {
-    var poller = state.pollers[state.tab];
-    var promise = poller ? poller.refresh() : Promise.resolve();
-    if (dom.globalRefresh) {
-      dom.globalRefresh.disabled = true;
-      dom.globalRefresh.classList.add('is-loading');
-    }
-    return Promise.resolve(promise).finally(function () {
-      if (dom.globalRefresh) {
-        dom.globalRefresh.disabled = false;
-        dom.globalRefresh.classList.remove('is-loading');
-      }
-    });
-  }
-
   function bindEvents() {
     dom.tabs.forEach(function (button) {
       button.addEventListener('click', function () {
@@ -1823,10 +1807,6 @@
         if (!button) return;
         setLlavesSexo(button.getAttribute('data-value'));
       });
-    }
-
-    if (dom.globalRefresh) {
-      dom.globalRefresh.addEventListener('click', refreshActiveTab);
     }
 
     document.addEventListener('click', function (event) {

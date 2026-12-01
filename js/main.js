@@ -164,8 +164,10 @@
     });
     if (topbarTimer) topbarTimer.textContent = days + 'd : ' + pad(hours) + 'h : ' + pad(minutes) + 'm : ' + pad(seconds) + 's';
   }
-  tickCountdown();
-  setInterval(tickCountdown, 1000);
+  if (countdownTargets.length || topbarTimer) {
+    tickCountdown();
+    setInterval(tickCountdown, 1000);
+  }
 
   /* Categorías */
   var catGrid = document.getElementById('categoriasGrid');

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Modo Torneo – Resultados, programación y llaves | MT1000 Santiago 2026</title>
-  <meta name="description" content="Sigue el MT1000 Santiago 2026 en tiempo real: resultados, partidos en vivo, programación por cancha y llaves de todas las categorías.">
-  <meta property="og:title" content="Modo Torneo – MT1000 Santiago 2026">
-  <meta property="og:description" content="Marcadores en vivo, resultados, programación y llaves del MT1000 Santiago 2026 en Stade Français.">
+  <title>Archivo del Torneo – Resultados y llaves | MT1000 Santiago 2026</title>
+  <meta name="description" content="Archivo del MT1000 Santiago 2026. Consulta los resultados, programación histórica y llaves del torneo; revisa también los resultados oficiales de la ITF.">
+  <meta property="og:title" content="Archivo del Torneo – MT1000 Santiago 2026">
+  <meta property="og:description" content="La edición 2026 ya finalizó. Revisa el archivo del torneo y los resultados oficiales en la ITF.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/img/hero-bg.jpg">
   <link rel="icon" type="image/svg+xml" href="assets/img/ball.svg">
@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css?v=15">
-  <link rel="stylesheet" href="css/torneo.css?v=8">
+  <link rel="stylesheet" href="css/torneo.css?v=11">
   <noscript><style>.preloader { display: none !important; }</style></noscript>
 </head>
 <body class="page--torneo">
@@ -33,8 +33,8 @@
     <div class="topbar">
       <div class="topbar__inner">
         <div class="topbar__countdown" id="topbarCountdown">
-          <span class="topbar__label">Saque inicial en</span>
-          <span class="topbar__timer" data-countdown-value>--d : --h : --m : --s</span>
+          <span class="topbar__label">Edición 2026 finalizada</span>
+          <span class="topbar__timer">14 – 22 nov · Stade Français</span>
         </div>
         <div class="topbar__links">
           <a href="mailto:stademasters1000@stadefrancais.cl">stademasters1000@stadefrancais.cl</a>
@@ -55,18 +55,18 @@
         <ul class="navbar__menu" id="navMenu">
           <li><a href="index.html#circuito">Torneo</a></li>
           <li><a href="index.html#categorias">Categorías</a></li>
-          <li><a href="index.html#inscripcion">Inscripción</a></li>
+          <li><a href="index.html#proxima-edicion">Próxima edición</a></li>
           <li><a href="index.html#convenios">Convenios</a></li>
           <li><a href="index.html#patrocinio">Patrocinio</a></li>
           <li><a href="index.html#noticias">Noticias</a></li>
           <li><a href="index.html#contacto">Contacto</a></li>
-          <li><a class="navbar__live" href="torneo.html" aria-current="page"><span class="navbar__live-dot" aria-hidden="true"></span>Modo Torneo</a></li>
+          <li><a href="torneo.html" aria-current="page">Archivo del torneo</a></li>
         </ul>
-        <a class="btn btn--green navbar__cta" href="https://ipin.itftennis.com/" target="_blank" rel="noopener">
+        <a class="btn btn--green navbar__cta" href="https://www.world.tennis/en/tournament/mt1000-santiago/chi/2026/s-mt1000-chi-2026-001/draws-and-results/" target="_blank" rel="noopener">
           <span class="btn__racket" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="8" rx="6.5" ry="7.5"/><path d="M9.5 3.5v9M14.5 3.5v9M5.8 6.5h12.4M5.8 10h12.4M12 15.5V22"/></svg>
           </span>
-          Inscríbete
+          Resultados ITF
         </a>
       </div>
     </nav>
@@ -77,16 +77,16 @@
       <div class="tournament-hero__pattern" aria-hidden="true"></div>
       <div class="tournament-hero__glow" aria-hidden="true"></div>
       <div class="container tournament-hero__inner">
-        <span class="tag">MT1000 Santiago 2026</span>
-        <h1 class="tournament-hero__title">Modo <em>Torneo</em></h1>
-        <p class="tournament-hero__lead">Marcadores en vivo, resultados oficiales, programación por cancha y llaves de todas las categorías. La información se actualiza automáticamente desde el sistema del torneo.</p>
+        <span class="tag">Edición finalizada · 14–22 noviembre 2026</span>
+        <h1 class="tournament-hero__title">Archivo del <em>Torneo</em></h1>
+        <p class="tournament-hero__lead">Gracias a quienes hicieron posible el MT1000 Santiago 2026. Explora los resultados, el orden de juego y las llaves de esta edición, o consulta el cuadro oficial publicado por la ITF.</p>
         <div class="tournament-hero__meta">
           <span class="live-pill" id="globalLive">
             <span class="live-pill__dot" aria-hidden="true"></span>
-            <span id="globalLiveText" aria-live="polite">Sigue el torneo en vivo</span>
+            <span id="globalLiveText" aria-live="polite">Edición 2026 finalizada</span>
           </span>
-          <span class="tournament-hero__updated" id="globalUpdated">Actualización automática activa</span>
-          <button class="btn btn--green tournament-hero__refresh" id="globalRefresh" type="button">Actualizar ahora</button>
+          <span class="tournament-hero__updated" id="globalUpdated">Resultados y cuadros del archivo del torneo</span>
+          <a class="btn btn--green tournament-hero__refresh" id="officialResultsLink" href="https://www.world.tennis/en/tournament/mt1000-santiago/chi/2026/s-mt1000-chi-2026-001/draws-and-results/" target="_blank" rel="noopener">Resultados oficiales ITF</a>
         </div>
       </div>
     </section>
@@ -94,12 +94,11 @@
     <div class="tournament-tabs-wrap">
       <div class="container">
         <div class="tournament-tabs" role="tablist" aria-label="Secciones del modo torneo">
-          <button class="tournament-tabs__tab" id="tab-vivo" role="tab" aria-selected="true" aria-controls="panel-vivo" tabindex="0" data-tab="vivo">
-            <span class="tournament-tabs__live-dot" aria-hidden="true"></span>
+          <button class="tournament-tabs__tab" id="tab-vivo" role="tab" aria-selected="false" aria-controls="panel-vivo" tabindex="-1" data-tab="vivo">
             En vivo
             <span class="tournament-tabs__count" data-count-for="vivo">–</span>
           </button>
-          <button class="tournament-tabs__tab" id="tab-resultados" role="tab" aria-selected="false" aria-controls="panel-resultados" tabindex="-1" data-tab="resultados">
+          <button class="tournament-tabs__tab" id="tab-resultados" role="tab" aria-selected="true" aria-controls="panel-resultados" tabindex="0" data-tab="resultados">
             Resultados
             <span class="tournament-tabs__count" data-count-for="resultados">–</span>
           </button>
@@ -117,21 +116,21 @@
 
     <section class="tournament-main">
       <div class="container">
-        <section class="tournament-panel" id="panel-vivo" role="tabpanel" aria-labelledby="tab-vivo">
+        <section class="tournament-panel" id="panel-vivo" role="tabpanel" aria-labelledby="tab-vivo" hidden>
           <div class="tournament-panel__head">
             <div>
               <h2 class="tournament-panel__title">Partidos en vivo</h2>
-              <p class="tournament-panel__sub">Marcadores y puntos del game actual. Se actualiza cada 25 segundos mientras haya partidos en cancha.</p>
+              <p class="tournament-panel__sub">Consulta el estado de los partidos durante la edición. El torneo ya finalizó.</p>
             </div>
             <span class="tournament-panel__stamp" id="vivoUpdated"></span>
           </div>
           <div id="vivoContent" class="tournament-content" aria-live="polite" aria-busy="true"></div>
         </section>
 
-        <section class="tournament-panel" id="panel-resultados" role="tabpanel" aria-labelledby="tab-resultados" hidden>
+        <section class="tournament-panel" id="panel-resultados" role="tabpanel" aria-labelledby="tab-resultados">
           <div class="tournament-panel__head">
             <div>
-              <h2 class="tournament-panel__title">Resultados</h2>
+              <h2 class="tournament-panel__title">Resultados de la edición 2026</h2>
               <p class="tournament-panel__sub">Partidos finalizados y confirmados por la organización. Filtra por día, categoría, tipo de juego o jugador.</p>
             </div>
             <span class="tournament-panel__stamp" id="resultadosUpdated"></span>
@@ -177,8 +176,8 @@
         <section class="tournament-panel" id="panel-programacion" role="tabpanel" aria-labelledby="tab-programacion" hidden>
           <div class="tournament-panel__head">
             <div>
-              <h2 class="tournament-panel__title">Programación</h2>
-              <p class="tournament-panel__sub">Orden de juego por día y cancha. Selecciona una fecha y una cancha para ver los partidos programados.</p>
+              <h2 class="tournament-panel__title">Orden de juego · Archivo 2026</h2>
+              <p class="tournament-panel__sub">Consulta la programación histórica por día y cancha de la edición ya finalizada.</p>
             </div>
             <span class="tournament-panel__stamp" id="programacionUpdated"></span>
           </div>
@@ -269,14 +268,14 @@
         <nav class="footer__col" aria-label="Participar">
           <h4>Participar</h4>
           <ul>
-            <li><a href="index.html#inscripcion">Inscripción y precios</a></li>
+            <li><a href="index.html#proxima-edicion">Próxima edición</a></li>
             <li><a href="index.html#convenios">Convenios</a></li>
-            <li><a href="https://ipin.itftennis.com/" target="_blank" rel="noopener">Portal IPIN</a></li>
+            <li><a href="https://www.world.tennis/en/tournament/mt1000-santiago/chi/2026/s-mt1000-chi-2026-001/draws-and-results/" target="_blank" rel="noopener">Resultados oficiales ITF</a></li>
             <li><a href="index.html#contacto">Contacto</a></li>
           </ul>
         </nav>
         <nav class="footer__col" aria-label="Modo torneo">
-          <h4>Modo Torneo</h4>
+          <h4>Archivo del torneo</h4>
           <ul>
             <li><a href="torneo.html#vivo">Partidos en vivo</a></li>
             <li><a href="torneo.html#resultados">Resultados</a></li>
@@ -307,9 +306,9 @@
   </noscript>
 
   <script src="js/env.js"></script>
-  <script src="js/main.js?v=8"></script>
+  <script src="js/main.js?v=9"></script>
   <script src="js/api.js?v=4"></script>
   <script src="js/torneo-utils.js?v=7"></script>
-  <script src="js/torneo-page.js?v=10"></script>
+  <script src="js/torneo-page.js?v=12"></script>
 </body>
 </html>
